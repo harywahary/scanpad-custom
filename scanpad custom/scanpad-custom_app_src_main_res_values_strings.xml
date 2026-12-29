@@ -1,0 +1,21 @@
+<resources>
+    <string name="app_name">ScanPad Custom</string>
+    <string name="home_title">Pindai dokumen,\nlebih praktis.</string>
+    <string name="home_subtitle">Ubah kertas jadi file digital yang rapi.</string>
+    <string name="mode_document">Dokumen</string>
+    <string name="mode_id_card">Kartu ID</string>
+    <string name="camera_preview_label">TAMPILAN KAMERA</string>
+    <string name="camera_preview_hint">Posisikan dokumen di dalam bingkai</string>
+    <string name="flash_off">Flash mati</string>
+    <string name="more_options">Opsi lainnya</string>
+    <string name="import_photo">Impor foto</string>
+    <string name="multi_page">Banyak halaman</string>
+    <string name="recent_scans">Terakhir dipindai</string>
+    <string name="see_all">Lihat semua</string>
+    <string name="settings">Pengaturan</string>
+    <string name="recent_document_options">Opsi dokumen</string>
+    <string name="meeting_notes">Catatan rapat</string>
+    <string name="meeting_notes_details">PDF · 2 halaman · Hari ini</string>
+    <string name="shopping_receipt">Struk belanja</string>
+    <string name="shopping_receipt_details">PDF · 1 halaman · Kemarin</string>
+</resources>
