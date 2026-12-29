@@ -1,0 +1,45 @@
+name: Build Android APK
+
+on:
+  push:
+    branches: [ "main", "master" ]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Rapikan struktur folder proyek
+        run: |
+          mkdir -p app/src/main/java/com/scanpad/custom app/src/main/res/values
+          mv "scanpad custom/scanpad-custom_settings.gradle.kts" settings.gradle.kts
+          mv "scanpad custom/scanpad-custom_build.gradle.kts" build.gradle.kts
+          mv "scanpad custom/scanpad-custom_gradle.properties" gradle.properties
+          mv "scanpad custom/scanpad-custom_app_build.gradle.kts" app/build.gradle.kts
+          mv "scanpad custom/scanpad-custom_app_src_main_AndroidManifest.xml" app/src/main/AndroidManifest.xml
+          mv "scanpad custom/scanpad-custom_app_src_main_java_com_scanpad_custom_MainActivity.kt" app/src/main/java/com/scanpad/custom/MainActivity.kt
+          mv "scanpad custom/scanpad-custom_app_src_main_res_values_strings.xml" app/src/main/res/values/strings.xml
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          java-version: '17'
+          distribution: 'temurin'
+
+      - name: Setup Gradle
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.7'
+
+      - name: Build Debug APK
+        run: gradle assembleDebug
+
+      - name: Upload APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: scanpad-custom-apk
+          path: app/build/outputs/apk/debug/app-debug.apk
